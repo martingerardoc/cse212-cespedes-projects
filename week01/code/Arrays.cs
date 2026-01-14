@@ -9,11 +9,24 @@ public static class Arrays
     public static double[] MultiplesOf(double number, int length)
     {
         // TODO Problem 1 Start
-        // Remember: Using comments in your program, write down your process for solving this problem
-        // step by step before you write the code. The plan should be clear enough that it could
-        // be implemented by another person.
+        // Plan
+        /*
+        1. The function receives a starting number and how many multiples are needed.
+        2. Create a double array with a size equal to the given length.
+        3. Use a loop that runs from 1 to length.
+        4. For each iteration, multiply the starting number by the loop counter.
+        5. Store the result in the array at index (counter - 1).
+        6. After the loop finishes, return the filled array.
+        */
 
-        return []; // replace this return statement with your own
+        double[] multiples = new double[length];
+
+        for (int i = 1; i <= length; i++)
+        {
+            multiples[i - 1] = number * i;
+        }
+
+        return multiples;
     }
 
     /// <summary>
@@ -26,8 +39,41 @@ public static class Arrays
     public static void RotateListRight(List<int> data, int amount)
     {
         // TODO Problem 2 Start
-        // Remember: Using comments in your program, write down your process for solving this problem
-        // step by step before you write the code. The plan should be clear enough that it could
-        // be implemented by another person.
+        /*
+        PLAN:
+        1. Get the total number of elements in the list.
+        2. Use modulo to handle cases where amount equals the list size.
+        3. If the amount is 0, no rotation is needed.
+        4. Create a temporary list to store the rotated result.
+        5. Copy the last 'amount' elements into the temporary list.
+        6. Copy the remaining elements from the beginning of the list.
+        7. Copy the values from the temporary list back into the original list.
+        */
+
+        int count = data.Count;
+        amount = amount % count;
+
+        if (amount == 0)
+            return;
+
+        List<int> rotated = new List<int>();
+
+        // Add the last 'amount' elements
+        for (int i = count - amount; i < count; i++)
+        {
+            rotated.Add(data[i]);
+        }
+
+        // Add the remaining elements
+        for (int i = 0; i < count - amount; i++)
+        {
+            rotated.Add(data[i]);
+        }
+
+        // Copy back to the original list
+        for (int i = 0; i < count; i++)
+        {
+            data[i] = rotated[i];
+        }
     }
 }
